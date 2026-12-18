@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZindagiDrop Pakistan | Ek Qatra, Ek Zindagi</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Inter & Noto Nastaliq Urdu (for subtle Urdu tagline touch) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome for clean medical & UI icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crimson: {
+              DEFAULT: '#C62828',
+              dark: '#B71C1C',
+              deep: '#8E0000',
+              light: '#FFEBEE'
+            },
+            pakgreen: {
+              DEFAULT: '#1B5E20',
+              light: '#E8F5E9'
+            },
+            warmbg: '#FAFAFA',
+            charcoal: '#212121'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Smooth page view transition */
+    .page-section {
+      display: none;
+      animation: fadeIn 0.35s ease-out;
+    }
+    .page-section.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C62828;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8E0000;
+    }
+  </style>
+</head>
+<body class="bg-warmbg text-charcoal font-sans antialiased flex flex-col min-h-screen">
+
+  <!-- Top Pakistani Emergency Strip -->
+  <div class="bg-pakgreen text-white text-xs sm:text-sm py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-green-300 animate-pulse"></span>
+        <span class="font-medium">24/7 Emergency Blood Helpline Pakistan</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="tel:+923005550192" class="hover:underline font-semibold flex items-center gap-1">
+          <i class="fa-solid fa-phone-volume"></i> +92 300 5550192
+        </a>
+        <span class="hidden sm:inline text-green-200">|</span>
+        <span class="hidden sm:inline font-medium">UAN: 051-111-946-324</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        
+        <!-- Logo -->
+        <button onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left focus:outline-none group">
+          <div class="w-10 h-10 bg-crimson rounded-xl flex items-center justify-center text-white shadow-md group-hover:bg-crimson-dark transition-colors">
+            <!-- Custom SVG Blood Drop Icon -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="font-extrabold text-xl tracking-tight text-crimson leading-none">Zindagi<span class="text-charcoal">Drop</span></div>
+            <div class="text-[11px] font-medium text-pakgreen tracking-wide mt-0.5">Ek Qatra, Ek Zindagi</div>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation Links (5 Pages) -->
+        <nav class="hidden md:flex items-center space-x-1">
+          <button onclick="navigateTo('home')" data-nav="home" class="nav-link px-4 py-2 rounded-lg text-sm font-semibold transition-colors">Home</button>
+          <button onclick="navigateTo('about')" data-nav="about" class="nav-link px-4 py-2 rounded-lg text-sm font-semibold transition-colors">About Us</button>
+          <button onclick="navigateTo('find')" data-nav="find" class="nav-link px-4 py-2 rounded-lg text-sm font-semibold transition-colors">Find Donor</button>
+          <button onclick="navigateTo('become')" data-nav="become" class="nav-link px-4 py-2 rounded-lg text-sm font-semibold transition-colors">Become Donor</button>
+          <button onclick="navigateTo('contact')" data-nav="contact" class="nav-link px-4 py-2 rounded-lg text-sm font-semibold transition-colors">Contact</button>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100 focus:outline-none" aria-label="Toggle Menu">
+          <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+      <button onclick="navigateTo('home')" data-nav-mobile="home" class="nav-link-mobile w-full text-left px-4 py-3 rounded-lg text-sm font-semibold">Home</button>
+      <button onclick="navigateTo('about')" data-nav-mobile="about" class="nav-link-mobile w-full text-left px-4 py-3 rounded-lg text-sm font-semibold">About Us</button>
+      <button onclick="navigateTo('find')" data-nav-mobile="find" class="nav-link-mobile w-full text-left px-4 py-3 rounded-lg text-sm font-semibold">Find Donor</button>
+      <button onclick="navigateTo('become')" data-nav-mobile="become" class="nav-link-mobile w-full text-left px-4 py-3 rounded-lg text-sm font-semibold">Become Donor</button>
+      <button onclick="navigateTo('contact')" data-nav-mobile="contact" class="nav-link-mobile w-full text-left px-4 py-3 rounded-lg text-sm font-semibold">Contact</button>
+    </div>
+  </header>
+
+  <!-- Main Content Area (Switches between 5 Pages) -->
+  <main class="flex-grow">
+
+    <!-- ========================================== -->
+    <!-- PAGE 1: HOME PAGE                          -->
+    <!-- ========================================== -->
+    <section id="page-home" class="page-section active">
+      <!-- Hero Banner -->
+      <div class="bg-gradient-to-br from-crimson-deep via-crimson to-crimson-dark text-white relative overflow-hidden">
+        <!-- Subtle decorative background pattern -->
+        <div class="absolute inset-0 opacity-10">
+          <svg class="h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <path d="M0 100 C 20 0 50 0 100 100 Z" fill="white"></path>
+          </svg>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative z-10">
+          <div class="max-w-3xl">
+            <span class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1.5 rounded-full mb-6 border border-white/20">
+              <span>🇵🇰</span> Voluntary Blood Donation Network of Pakistan
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-5">
+              Donate Blood, Save Lives in Pakistan
+            </h1>
+            <p class="text-base sm:text-lg text-red-50 leading-relaxed mb-8 max-w-2xl">
+              Connecting voluntary blood donors across Islamabad, Rawalpindi, Lahore, Karachi, and Peshawar. Your single donation can save up to three precious lives.
+            </p>
+            <div class="flex flex-wrap gap-4">
+              <button onclick="navigateTo('find')" class="bg-white text-crimson hover:bg-red-50 font-bold px-7 py-3.5 rounded-xl shadow-lg transition-all transform hover:-translate-y-0.5 flex items-center gap-2">
+                <i class="fa-solid fa-magnifying-glass"></i> Find a Donor
+              </button>
+              <button onclick="navigateTo('become')" class="bg-pakgreen hover:bg-green-900 text-white font-bold px-7 py-3.5 rounded-xl shadow-lg border border-green-700 transition-all transform hover:-translate-y-0.5 flex items-center gap-2">
+                <i class="fa-solid fa-hand-holding-medical"></i> Become a Donor
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats Row -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+          <div class="bg-white rounded-2xl p-6 shadow-md border border-gray-100 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-crimson-light text-crimson flex items-center justify-center text-xl">
+              <i class="fa-solid fa-users"></i>
+            </div>
+            <div>
+              <div class="text-2xl font-extrabold text-charcoal" id="stat-donors-count">1,200+</div>
+              <div class="text-sm text-gray-500 font-medium">Active Registered Donors</div>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-6 shadow-md border border-gray-100 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-pakgreen-light text-pakgreen flex items-center justify-center text-xl">
+              <i class="fa-solid fa-map-location-dot"></i>
+            </div>
+            <div>
+              <div class="text-2xl font-extrabold text-charcoal">35+</div>
+              <div class="text-sm text-gray-500 font-medium">Cities Covered Nationwide</div>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-6 shadow-md border border-gray-100 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-crimson-light text-crimson flex items-center justify-center text-xl">
+              <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <div>
+              <div class="text-2xl font-extrabold text-charcoal">4,500+</div>
+              <div class="text-sm text-gray-500 font-medium">Lives Saved Across Pakistan</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Blood Group Compatibility Chart -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <h2 class="text-2xl sm:text-3xl font-bold text-charcoal mb-3">Quick Blood Group Guide</h2>
+          <p class="text-gray-600">Select any blood group below to quickly search for available donors in Pakistan.</p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <!-- Blood group cards generated nicely -->
+          <div onclick="filterByGroupFromHome('A+')" class="bg-white border border-gray-200 hover:border-crimson rounded-2xl p-5 text-center cursor-pointer shadow-sm hover:shadow-md transition-all group">
+            <div class="w-14 h-14 mx-auto rounded-full bg-crimson-light text-crimson font-extrabold text-xl flex items-center justify-center mb-3 group-hover:bg-crimson group-hover:text-white transition-colors">A+</div>
+            <div class="text-xs text-gray-500 font-medium">Can donate to: A+, AB+</div>
+          </div>
+          <div onclick="filterByGroupFromHome('A-')" class="bg-white border border-gray-200 hover:border-crimson rounded-2xl p-5 text-center cursor-pointer shadow-sm hover:shadow-md transition-all group">
+            <div class="w-14 h-14 mx-auto rounded-full bg-crimson-light text-crimson font-extrabold text-xl flex items-center justify-center mb-3 group-hover:bg-crimson group-hover:text-white transition-colors">A-</div>
+            <div class="text-xs text-gray-500 font-medium">Can donate to: A+, A-, AB+, AB-</div>
+          </div>
+          <div onclick="filterByGroupFromHome('B+')" class="bg-white border border-gray-200 hover:border-crimson rounded-2xl p-5 text-center cursor-pointer shadow-sm hover:shadow-md transition-all group">
+            <div class="w-14 h-14 mx-auto rounded-full bg-crimson-light text-crimson font-extrabold text-xl flex items-center justify-center mb-3 group-hover:bg-crimson group-hover:text-white transition-colors">B+</div>
+            <div class="text-xs text-gray-500 font-medium">Can donate to: B+, AB+</div>
+          </div>
+          <div onclick="filterByGroupFromHome('B-')" class="bg-white border border-gray-200 hover:border-crimson rounded-2xl p-5 text-center cursor-pointer shadow-sm hover:shadow-md transition-all group">
+            <div class="w-14 h-14 mx-auto rounded-full bg-crimson-light text-crimson font-extrabold text-xl flex items-center justify-center mb-3 group-hover:bg-crimson group-hover:text-white transition-colors">B-</div>
+            <div class="text-xs text-gray-500 font-medium">Can donate to: B+, B-, AB+, AB-</div>
+          </div>
+          <div onclick="filterByGroupFromHome('AB+')" class="bg-white border border-gray-200 hover:border-crimson rounded-2xl p-5 text-center cursor-pointer shadow-sm hover:shadow-md transition-all group">
+            <div class="w-14 h-14 mx-auto rounded-full bg-crimson-light text-crimson font-extrabold text-xl flex items-center justify-center mb-3 group-hover:bg-crimson group-hover:text-white transition-colors">AB+</div>
+            <div class="text-xs text-gray-500 font-medium">Universal Recipient</div>
+          </div>
+          <div onclick="filterByGroupFromHome('AB-')" class="bg-white border border-gray-200 hover:border-crimson rounded-2xl p-5 text-center cursor-pointer shadow-sm hover:shadow-md transition-all group">
+            <div class="w-14 h-14 mx-auto rounded-full bg-crimson-light text-crimson font-extrabold text-xl flex items-center justify-center mb-3 group-hover:bg-crimson group-hover:text-white transition-colors">AB-</div>
+            <div class="text-xs text-gray-500 font-medium">Can donate to: AB+, AB-</div>
+          </div>
+          <div onclick="filterByGroupFromHome('O+')" class="bg-white border border-gray-200 hover:border-crimson rounded-2xl p-5 text-center cursor-pointer shadow-sm hover:shadow-md transition-all group">
+            <div class="w-14 h-14 mx-auto rounded-full bg-crimson-light text-crimson font-extrabold text-xl flex items-center justify-center mb-3 group-hover:bg-crimson group-hover:text-white transition-colors">O+</div>
+            <div class="text-xs text-gray-500 font-medium">Most Common in Pakistan</div>
+          </div>
+          <div onclick="filterByGroupFromHome('O-')" class="bg-white border border-gray-200 hover:border-crimson rounded-2xl p-5 text-center cursor-pointer shadow-sm hover:shadow-md transition-all group">
+            <div class="w-14 h-14 mx-auto rounded-full bg-crimson-light text-crimson font-extrabold text-xl flex items-center justify-center mb-3 group-hover:bg-crimson group-hover:text-white transition-colors">O-</div>
+            <div class="text-xs text-gray-500 font-medium">Universal Donor</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Why Donate Section -->
+      <div class="bg-white border-y border-gray-200 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <h2 class="text-2xl sm:text-3xl font-bold text-charcoal mb-3">Why Donate Blood?</h2>
+            <p class="text-gray-600">Every few seconds, someone in a hospital needs blood for surgery, accidents, or thalassemia care.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-warmbg rounded-2xl p-6 border border-gray-200">
+              <div class="w-12 h-12 rounded-xl bg-crimson text-white flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-heart"></i>
+              </div>
+              <h3 class="text-lg font-bold mb-2">Saves Up to 3 Lives</h3>
+              <p class="text-sm text-gray-600 leading-relaxed">A single blood donation is separated into red cells, plasma, and platelets, helping multiple patients in critical need.</p>
+            </div>
+            <div class="bg-warmbg rounded-2xl p-6 border border-gray-200">
+              <div class="w-12 h-12 rounded-xl bg-pakgreen text-white flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-notes-medical"></i>
+              </div>
+              <h3 class="text-lg font-bold mb-2">Free Health Checkup</h3>
+              <p class="text-sm text-gray-600 leading-relaxed">Before donating, your hemoglobin, blood pressure, and pulse are checked, giving you a helpful overview of your wellness.</p>
+            </div>
+            <div class="bg-warmbg rounded-2xl p-6 border border-gray-200">
+              <div class="w-12 h-12 rounded-xl bg-crimson-deep text-white flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-hand-holding-heart"></i>
+              </div>
+              <h3 class="text-lg font-bold mb-2">Support Thalassemia Patients</h3>
+              <p class="text-sm text-gray-600 leading-relaxed">Thousands of children in Pakistan depend on regular blood transfusions. Voluntary donors give them hope and a future.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Emergency Helpline Banner -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="bg-gradient-to-r from-charcoal to-gray-800 rounded-3xl p-8 sm:p-10 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+          <div>
+            <span class="text-red-400 text-xs font-bold uppercase tracking-wider">Emergency Blood Support</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold mt-1">Need Blood Urgently?</h3>
+            <p class="text-gray-300 text-sm sm:text-base mt-2">Call our Pakistani helpline anytime for immediate donor coordination.</p>
+          </div>
+          <div class="flex flex-col sm:flex-row items-center gap-4">
+            <div class="text-center sm:text-right">
+              <div class="text-2xl sm:text-3xl font-extrabold text-white tracking-wide">+92 300 5550192</div>
+              <div class="text-xs text-green-300 font-medium">UAN: 051-111-946-324</div>
+            </div>
+            <button onclick="copyPhone('+92 300 5550192')" class="bg-crimson hover:bg-crimson-dark text-white font-bold px-6 py-3 rounded-xl transition-colors flex items-center gap-2 whitespace-nowrap">
+              <i class="fa-regular fa-copy"></i> Copy Number
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- PAGE 2: ABOUT US PAGE                      -->
+    <!-- ========================================== -->
+    <section id="page-about" class="page-section">
+      <div class="bg-white border-b border-gray-200 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <span class="text-crimson font-semibold text-sm uppercase tracking-wider">About ZindagiDrop Pakistan</span>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-charcoal mt-2 mb-4">Ek Qatra, Ek Zindagi</h1>
+          <p class="text-gray-600 max-w-2xl mx-auto">A student-led community initiative created to make finding voluntary blood donors across Pakistan fast, simple, and free.</p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-14">
+        <!-- Mission & Vision -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm">
+            <div class="w-12 h-12 rounded-xl bg-crimson-light text-crimson flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-bullseye"></i>
+            </div>
+            <h2 class="text-xl font-bold mb-3">Our Mission</h2>
+            <p class="text-gray-600 text-sm leading-relaxed">
+              To eliminate delays in emergency blood arrangements across Pakistani hospitals by connecting patients directly with verified, willing voluntary donors in Rawalpindi, Islamabad, Lahore, Karachi, Peshawar, and beyond.
+            </p>
+          </div>
+          <div class="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm">
+            <div class="w-12 h-12 rounded-xl bg-pakgreen-light text-pakgreen flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-eye"></i>
+            </div>
+            <h2 class="text-xl font-bold mb-3">Our Vision</h2>
+            <p class="text-gray-600 text-sm leading-relaxed">
+              A healthier Pakistan where no family has to panic during a medical emergency searching for blood, and where regular voluntary blood donation becomes a proud tradition among university students and youth.
+            </p>
+          </div>
+        </div>
+
+        <!-- Story Section -->
+        <div class="bg-white p-8 sm:p-10 rounded-3xl border border-gray-200 shadow-sm">
+          <h2 class="text-2xl font-bold mb-4 text-charcoal">Our Story</h2>
+          <p class="text-gray-600 text-sm sm:text-base leading-relaxed mb-4">
+            ZindagiDrop Pakistan started as a university community project after witnessing how difficult it often is for families in major cities like Rawalpindi, Islamabad, Lahore, and Karachi to quickly locate rare blood groups through scattered social media posts.
+          </p>
+          <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+            Built with simplicity in mind, this platform allows anyone to register as a donor in under a minute and enables families to filter donors by exact city and blood group—completely free of cost.
+          </p>
+        </div>
+
+        <!-- How It Works -->
+        <div>
+          <h2 class="text-2xl font-bold text-center mb-8">How It Works</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white p-6 rounded-2xl border border-gray-200 text-center relative">
+              <div class="w-10 h-10 rounded-full bg-crimson text-white font-bold flex items-center justify-center mx-auto mb-4">1</div>
+              <h3 class="font-bold text-lg mb-2">Register as Donor</h3>
+              <p class="text-sm text-gray-600">Fill out your name, blood group, Pakistani city, and mobile number in the Become Donor form.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-gray-200 text-center relative">
+              <div class="w-10 h-10 rounded-full bg-crimson text-white font-bold flex items-center justify-center mx-auto mb-4">2</div>
+              <h3 class="font-bold text-lg mb-2">Search by City & Group</h3>
+              <p class="text-sm text-gray-600">Patients and families use the Find Donor directory to filter matching donors near their hospital.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-gray-200 text-center relative">
+              <div class="w-10 h-10 rounded-full bg-pakgreen text-white font-bold flex items-center justify-center mx-auto mb-4">3</div>
+              <h3 class="font-bold text-lg mb-2">Connect & Save a Life</h3>
+              <p class="text-sm text-gray-600">Call or copy the donor's number directly to coordinate the blood donation and save a precious life.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project Team / Credits Card -->
+        <div class="bg-pakgreen-light border border-green-200 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-pakgreen text-white flex items-center justify-center text-2xl">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-lg text-charcoal">1st Semester University Project</h3>
+              <p class="text-sm text-gray-700">Developed as an introductory Software Engineering web project using HTML5, Tailwind CSS, and JavaScript.</p>
+            </div>
+          </div>
+          <span class="bg-white text-pakgreen font-bold text-xs px-4 py-2 rounded-full border border-green-300 whitespace-nowrap">
+            Academic Showcase 2026
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- PAGE 3: FIND DONOR PAGE                    -->
+    <!-- ========================================== -->
+    <section id="page-find" class="page-section">
+      <div class="bg-white border-b border-gray-200 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h1 class="text-3xl font-extrabold text-charcoal">Find a Blood Donor</h1>
+          <p class="text-gray-600 mt-1">Filter verified voluntary donors by blood group and Pakistani city.</p>
+
+          <!-- Search & Filter Form -->
+          <div class="mt-6 bg-warmbg p-4 sm:p-6 rounded-2xl border border-gray-200 grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+            <div>
+              <label for="filter-group" class="block text-xs font-bold text-gray-700 uppercase tracking-wide mb-1.5">Blood Group</label>
+              <select id="filter-group" onchange="renderDonors()" class="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-crimson focus:border-crimson">
+                <option value="All">All Blood Groups</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+              </select>
+            </div>
+            <div>
+              <label for="filter-city" class="block text-xs font-bold text-gray-700 uppercase tracking-wide mb-1.5">City (Pakistan)</label>
+              <select id="filter-city" onchange="renderDonors()" class="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-crimson focus:border-crimson">
+                <option value="All">All Cities</option>
+                <option value="Rawalpindi">Rawalpindi</option>
+                <option value="Islamabad">Islamabad</option>
+                <option value="Lahore">Lahore</option>
+                <option value="Karachi">Karachi</option>
+                <option value="Peshawar">Peshawar</option>
+                <option value="Faisalabad">Faisalabad</option>
+                <option value="Multan">Multan</option>
+                <option value="Quetta">Quetta</option>
+              </select>
+            </div>
+            <div>
+              <button onclick="resetFilters()" class="w-full bg-gray-200 hover:bg-gray-300 text-charcoal font-semibold px-4 py-3 rounded-xl text-sm transition-colors flex items-center justify-center gap-2">
+                <i class="fa-solid fa-rotate-left"></i> Reset Filters
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Donor Cards Grid -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div class="flex justify-between items-center mb-6">
+          <p class="text-sm text-gray-600 font-medium" id="donor-results-count">Showing all donors</p>
+          <button onclick="navigateTo('become')" class="text-sm font-bold text-crimson hover:underline flex items-center gap-1">
+            <i class="fa-solid fa-plus-circle"></i> Register Yourself
+          </button>
+        </div>
+
+        <div id="donors-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Cards dynamically populated by JavaScript -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="no-donors-msg" class="hidden text-center py-16 bg-white rounded-2xl border border-gray-200">
+          <div class="w-16 h-16 rounded-full bg-gray-100 text-gray-400 flex items-center justify-center text-2xl mx-auto mb-3">
+            <i class="fa-solid fa-droplet-slash"></i>
+          </div>
+          <h3 class="text-lg font-bold text-charcoal">No matching donors found</h3>
+          <p class="text-sm text-gray-500 mt-1 mb-4">Try selecting a different city or blood group.</p>
+          <button onclick="resetFilters()" class="bg-crimson text-white font-semibold px-5 py-2.5 rounded-xl text-sm">Show All Donors</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- PAGE 4: BECOME DONOR PAGE                  -->
+    <!-- ========================================== -->
+    <section id="page-become" class="page-section">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="text-center mb-8">
+          <span class="text-crimson font-semibold text-sm uppercase tracking-wider">Join Our Lifesaving Community</span>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-charcoal mt-1">Become a Blood Donor</h1>
+          <p class="text-gray-600 mt-2 text-sm sm:text-base">Register below and your profile will immediately appear in the Find Donor directory.</p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 sm:p-10 border border-gray-200 shadow-sm">
+          <form id="donor-form" onsubmit="handleDonorSubmit(event)" class="space-y-5">
+            
+            <!-- Full Name -->
+            <div>
+              <label for="donor-name" class="block text-sm font-semibold text-gray-700 mb-1.5">Full Name *</label>
+              <input type="text" id="donor-name" required placeholder="e.g., Muhammad Ali Khan" class="w-full bg-warmbg border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-crimson focus:border-crimson">
+            </div>
+
+            <!-- Age & Blood Group -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="donor-age" class="block text-sm font-semibold text-gray-700 mb-1.5">Age (18–65 years) *</label>
+                <input type="number" id="donor-age" min="18" max="65" required placeholder="e.g., 21" class="w-full bg-warmbg border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-crimson focus:border-crimson">
+              </div>
+              <div>
+                <label for="donor-group" class="block text-sm font-semibold text-gray-700 mb-1.5">Blood Group *</label>
+                <select id="donor-group" required class="w-full bg-warmbg border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-crimson focus:border-crimson">
+                  <option value="">Select Blood Group</option>
+                  <option value="A+">A+</option>
+                  <option value="A-">A-</option>
+                  <option value="B+">B+</option>
+                  <option value="B-">B-</option>
+                  <option value="AB+">AB+</option>
+                  <option value="AB-">AB-</option>
+                  <option value="O+">O+</option>
+                  <option value="O-">O-</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- City & Area -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="donor-city" class="block text-sm font-semibold text-gray-700 mb-1.5">City *</label>
+                <select id="donor-city" required class="w-full bg-warmbg border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-crimson focus:border-crimson">
+                  <option value="">Select City</option>
+                  <option value="Rawalpindi">Rawalpindi</option>
+                  <option value="Islamabad">Islamabad</option>
+                  <option value="Lahore">Lahore</option>
+                  <option value="Karachi">Karachi</option>
+                  <option value="Peshawar">Peshawar</option>
+                  <option value="Faisalabad">Faisalabad</option>
+                  <option value="Multan">Multan</option>
+                  <option value="Quetta">Quetta</option>
+                </select>
+              </div>
+              <div>
+                <label for="donor-area" class="block text-sm font-semibold text-gray-700 mb-1.5">Area / Sector (Optional)</label>
+                <input type="text" id="donor-area" placeholder="e.g., Satellite Town, F-10, Gulberg" class="w-full bg-warmbg border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-crimson focus:border-crimson">
+              </div>
+            </div>
+
+            <!-- Pakistani Phone & Last Donation Date -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="donor-phone" class="block text-sm font-semibold text-gray-700 mb-1.5">Pakistani Mobile Number *</label>
+                <input type="tel" id="donor-phone" required placeholder="0300-1234567 or +92 300 1234567" class="w-full bg-warmbg border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-crimson focus:border-crimson">
+              </div>
+              <div>
+                <label for="donor-last-date" class="block text-sm font-semibold text-gray-700 mb-1.5">Last Donation Date (Optional)</label>
+                <input type="date" id="donor-last-date" class="w-full bg-warmbg border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-crimson focus:border-crimson">
+              </div>
+            </div>
+
+            <!-- Eligibility Checkbox -->
+            <div class="bg-pakgreen-light border border-green-200 rounded-xl p-4">
+              <label class="flex items-start gap-3 cursor-pointer">
+                <input type="checkbox" id="donor-eligible" required class="mt-1 w-4 h-4 accent-pakgreen rounded">
+                <span class="text-xs sm:text-sm text-gray-800 leading-relaxed">
+                  I confirm that I am feeling healthy today, weigh above 50 kg, have no recent illness, and am voluntarily willing to donate blood.
+                </span>
+              </label>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="w-full bg-crimson hover:bg-crimson-dark text-white font-bold py-4 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 text-base">
+              <i class="fa-solid fa-heart-circle-plus"></i> Register as Blood Donor
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- PAGE 5: CONTACT PAGE                       -->
+    <!-- ========================================== -->
+    <section id="page-contact" class="page-section">
+      <div class="bg-white border-b border-gray-200 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <span class="text-crimson font-semibold text-sm uppercase tracking-wider">Get in Touch</span>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-charcoal mt-1">Contact ZindagiDrop Pakistan</h1>
+          <p class="text-gray-600 mt-2 max-w-xl mx-auto">Have a question, feedback, or need emergency assistance coordinating a donor? Reach out to us.</p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          
+          <!-- Contact Details Card -->
+          <div class="space-y-6">
+            <div class="bg-white p-8 rounded-3xl border border-gray-200 shadow-sm space-y-6">
+              <h2 class="text-xl font-bold text-charcoal">Pakistan Contact Information</h2>
+
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-crimson-light text-crimson flex items-center justify-center text-lg shrink-0">
+                  <i class="fa-solid fa-phone-volume"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-bold text-gray-500 uppercase">Emergency Helpline (24/7)</div>
+                  <div class="text-lg font-extrabold text-charcoal">+92 300 5550192</div>
+                  <button onclick="copyPhone('+92 300 5550192')" class="text-xs font-semibold text-crimson hover:underline mt-0.5">Copy Number</button>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-pakgreen-light text-pakgreen flex items-center justify-center text-lg shrink-0">
+                  <i class="fa-solid fa-tty"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-bold text-gray-500 uppercase">Office / PTCL Landline</div>
+                  <div class="text-base font-bold text-charcoal">051-5550148</div>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-crimson-light text-crimson flex items-center justify-center text-lg shrink-0">
+                  <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-bold text-gray-500 uppercase">Email Address</div>
+                  <div class="text-base font-bold text-charcoal">info@zindagidrop.pk</div>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-pakgreen-light text-pakgreen flex items-center justify-center text-lg shrink-0">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-bold text-gray-500 uppercase">Head Office Address</div>
+                  <div class="text-sm font-medium text-gray-700 leading-relaxed">6th Road, Satellite Town, Rawalpindi, Punjab, Pakistan</div>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-gray-100 text-gray-700 flex items-center justify-center text-lg shrink-0">
+                  <i class="fa-solid fa-clock"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-bold text-gray-500 uppercase">Support Hours</div>
+                  <div class="text-sm font-semibold text-charcoal">24/7 Emergency Donor Support</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ Accordion -->
+            <div class="bg-white p-6 sm:p-8 rounded-3xl border border-gray-200 shadow-sm">
+              <h2 class="text-lg font-bold text-charcoal mb-4">Frequently Asked Questions</h2>
+              <div class="space-y-3" id="faq-container">
+                <div class="border border-gray-200 rounded-xl overflow-hidden">
+                  <button onclick="toggleFaq(1)" class="w-full flex justify-between items-center p-4 text-left text-sm font-semibold text-charcoal hover:bg-gray-50">
+                    <span>Who can donate blood in Pakistan?</span>
+                    <i id="faq-icon-1" class="fa-solid fa-chevron-down text-gray-400 transition-transform"></i>
+                  </button>
+                  <div id="faq-ans-1" class="hidden px-4 pb-4 text-xs sm:text-sm text-gray-600">
+                    Any healthy adult aged 18 to 65 years, weighing at least 50 kg, can safely donate blood.
+                  </div>
+                </div>
+                <div class="border border-gray-200 rounded-xl overflow-hidden">
+                  <button onclick="toggleFaq(2)" class="w-full flex justify-between items-center p-4 text-left text-sm font-semibold text-charcoal hover:bg-gray-50">
+                    <span>How often can I donate blood?</span>
+                    <i id="faq-icon-2" class="fa-solid fa-chevron-down text-gray-400 transition-transform"></i>
+                  </button>
+                  <div id="faq-ans-2" class="hidden px-4 pb-4 text-xs sm:text-sm text-gray-600">
+                    You can safely donate whole blood every 3 months (90 days), giving your body plenty of time to replenish red blood cells.
+                  </div>
+                </div>
+                <div class="border border-gray-200 rounded-xl overflow-hidden">
+                  <button onclick="toggleFaq(3)" class="w-full flex justify-between items-center p-4 text-left text-sm font-semibold text-charcoal hover:bg-gray-50">
+                    <span>Is there any fee for using ZindagiDrop?</span>
+                    <i id="faq-icon-3" class="fa-solid fa-chevron-down text-gray-400 transition-transform"></i>
+                  </button>
+                  <div id="faq-ans-3" class="hidden px-4 pb-4 text-xs sm:text-sm text-gray-600">
+                    No. ZindagiDrop Pakistan is 100% free and strictly promotes voluntary, non-paid blood donation.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Send Us a Message Form -->
+          <div class="bg-white p-8 rounded-3xl border border-gray-200 shadow-sm h-fit">
+            <h2 class="text-xl font-bold text-charcoal mb-2">Send Us a Message</h2>
+            <p class="text-sm text-gray-600 mb-6">Fill in the form below and our student volunteer team will respond shortly.</p>
+
+            <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+              <div>
+                <label for="contact-name" class="block text-sm font-semibold text-gray-700 mb-1.5">Your Name *</label>
+                <input type="text" id="contact-name" required placeholder="e.g., Hamza Ahmed" class="w-full bg-warmbg border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-crimson">
+              </div>
+              <div>
+                <label for="contact-info" class="block text-sm font-semibold text-gray-700 mb-1.5">Email or Phone Number *</label>
+                <input type="text" id="contact-info" required placeholder="e.g., hamza@email.com or 0300-1234567" class="w-full bg-warmbg border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-crimson">
+              </div>
+              <div>
+                <label for="contact-subject" class="block text-sm font-semibold text-gray-700 mb-1.5">Subject *</label>
+                <input type="text" id="contact-subject" required placeholder="e.g., Emergency Request / Feedback" class="w-full bg-warmbg border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-crimson">
+              </div>
+              <div>
+                <label for="contact-message" class="block text-sm font-semibold text-gray-700 mb-1.5">Message *</label>
+                <textarea id="contact-message" rows="5" required placeholder="Write your message here..." class="w-full bg-warmbg border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-crimson"></textarea>
+              </div>
+              <button type="submit" class="w-full bg-pakgreen hover:bg-green-900 text-white font-bold py-3.5 rounded-xl shadow-md transition-colors flex items-center justify-center gap-2">
+                <i class="fa-solid fa-paper-plane"></i> Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification (Custom Message Box instead of alert()) -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300">
+    <div class="bg-charcoal text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 border border-gray-700 max-w-sm">
+      <i id="toast-icon" class="fa-solid fa-circle-check text-green-400 text-lg"></i>
+      <span id="toast-message" class="text-sm font-medium">Action completed!</span>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-charcoal text-gray-300 mt-12 border-t-4 border-pakgreen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <div class="flex items-center gap-2.5 mb-3">
+            <div class="w-9 h-9 bg-crimson rounded-lg flex items-center justify-center text-white">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-extrabold text-lg text-white leading-none">ZindagiDrop</div>
+              <div class="text-[11px] text-green-400 font-medium">Ek Qatra, Ek Zindagi</div>
+            </div>
+          </div>
+          <p class="text-xs text-gray-400 leading-relaxed max-w-xs">
+            A Pakistani voluntary blood donation platform built as a 1st semester university Software Engineering project.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Quick Links</h3>
+          <ul class="space-y-2 text-sm">
+            <li><button onclick="navigateTo('home')" class="hover:text-white transition-colors">Home</button></li>
+            <li><button onclick="navigateTo('about')" class="hover:text-white transition-colors">About Us</button></li>
+            <li><button onclick="navigateTo('find')" class="hover:text-white transition-colors">Find Donor</button></li>
+            <li><button onclick="navigateTo('become')" class="hover:text-white transition-colors">Become Donor</button></li>
+            <li><button onclick="navigateTo('contact')" class="hover:text-white transition-colors">Contact</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Pakistan Helpline</h3>
+          <p class="text-lg font-extrabold text-white">+92 300 5550192</p>
+          <p class="text-xs text-green-400 font-medium mt-1">UAN: 051-111-946-324</p>
+          <p class="text-xs text-gray-400 mt-3">6th Road, Satellite Town, Rawalpindi, Pakistan</p>
+        </div>
+      </div>
+
+      <div class="border-t border-gray-800 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-gray-400">
+        <div>© 2026 ZindagiDrop Pakistan — 1st Semester Student Project</div>
+        <div class="flex items-center gap-1.5 font-medium text-gray-300">
+          Made with care in Pakistan <span>🇵🇰</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Application JavaScript -->
+  <script>
+    // Default pre-populated Pakistani donor records
+    const DEFAULT_DONORS = [
+      {
+        name: "Muhammad Usman",
+        group: "O+",
+        city: "Rawalpindi",
+        area: "Satellite Town",
+        phone: "+92 300 5123401",
+        lastDonated: "2026-08-15",
+        available: true
+      },
+      {
+        name: "Ayesha Siddiqui",
+        group: "A+",
+        city: "Islamabad",
+        area: "Sector F-10",
+        phone: "+92 333 9876543",
+        lastDonated: "2026-07-22",
+        available: true
+      },
+      {
+        name: "Hamza Tariq",
+        group: "B+",
+        city: "Lahore",
+        area: "Gulberg III",
+        phone: "+92 321 4455667",
+        lastDonated: "2026-09-01",
+        available: true
+      },
+      {
+        name: "Fatima Zahra",
+        group: "O-",
+        city: "Karachi",
+        area: "Clifton Block 5",
+        phone: "+92 345 2233445",
+        lastDonated: "2026-06-10",
+        available: true
+      },
+      {
+        name: "Bilal Ahmed",
+        group: "AB+",
+        city: "Peshawar",
+        area: "University Town",
+        phone: "+92 312 7788990",
+        lastDonated: "2026-08-28",
+        available: true
+      },
+      {
+        name: "Sana Malik",
+        group: "A-",
+        city: "Rawalpindi",
+        area: "Bahria Town Phase 4",
+        phone: "+92 301 6677889",
+        lastDonated: "2026-07-05",
+        available: true
+      },
+      {
+        name: "Zainab Bibi",
+        group: "B-",
+        city: "Faisalabad",
+        area: "Peoples Colony",
+        phone: "+92 306 5544332",
+        lastDonated: "2026-05-19",
+        available: true
+      },
+      {
+        name: "Ali Raza",
+        group: "O+",
+        city: "Multan",
+        area: "Cantt Area",
+        phone: "+92 334 1122334",
+        lastDonated: "2026-08-03",
+        available: true
+      }
+    ];
+
+    // Load donors from localStorage or use default list
+    function getDonors() {
+      const saved = localStorage.getItem('zindagidrop_donors');
+      if (saved) {
+        try {
+          return JSON.parse(saved);
+        } catch (e) {
+          return [...DEFAULT_DONORS];
+        }
+      }
+      return [...DEFAULT_DONORS];
+    }
+
+    function saveDonors(donors) {
+      localStorage.setItem('zindagidrop_donors', JSON.stringify(donors));
+    }
+
+    // Navigation between the 5 pages
+    function navigateTo(pageId) {
+      // Hide all pages
+      document.querySelectorAll('.page-section').forEach(sec => {
+        sec.classList.remove('active');
+      });
+
+      // Show selected page
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.add('active');
+
+      // Update Desktop nav active state
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        if (btn.getAttribute('data-nav') === pageId) {
+          btn.classList.add('bg-crimson-light', 'text-crimson');
+          btn.classList.remove('text-gray-700', 'hover:bg-gray-100');
+        } else {
+          btn.classList.remove('bg-crimson-light', 'text-crimson');
+          btn.classList.add('text-gray-700', 'hover:bg-gray-100');
+        }
+      });
+
+      // Update Mobile nav active state
+      document.querySelectorAll('.nav-link-mobile').forEach(btn => {
+        if (btn.getAttribute('data-nav-mobile') === pageId) {
+          btn.classList.add('bg-crimson-light', 'text-crimson');
+          btn.classList.remove('text-gray-700');
+        } else {
+          btn.classList.remove('bg-crimson-light', 'text-crimson');
+          btn.classList.add('text-gray-700');
+        }
+      });
+
+      // Close mobile menu if open
+      document.getElementById('mobile-menu').classList.add('hidden');
+      document.getElementById('menu-icon').className = 'fa-solid fa-bars text-xl';
+
+      // Scroll to top smoothly
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (pageId === 'find') {
+        renderDonors();
+      }
+    }
+
+    // Toggle mobile hamburger menu
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const icon = document.getElementById('menu-icon');
+      const isHidden = menu.classList.contains('hidden');
+      if (isHidden) {
+        menu.classList.remove('hidden');
+        icon.className = 'fa-solid fa-xmark text-xl';
+      } else {
+        menu.classList.add('hidden');
+        icon.className = 'fa-solid fa-bars text-xl';
+      }
+    }
+
+    // Quick jump from Home blood group cards to Find Donor page
+    function filterByGroupFromHome(group) {
+      document.getElementById('filter-group').value = group;
+      document.getElementById('filter-city').value = 'All';
+      navigateTo('find');
+    }
+
+    // Render Donor Cards on Find Donor page
+    function renderDonors() {
+      const groupFilter = document.getElementById('filter-group').value;
+      const cityFilter = document.getElementById('filter-city').value;
+      const grid = document.getElementById('donors-grid');
+      const emptyMsg = document.getElementById('no-donors-msg');
+      const countText = document.getElementById('donor-results-count');
+
+      const allDonors = getDonors();
+      const filtered = allDonors.filter(d => {
+        const matchGroup = (groupFilter === 'All' || d.group === groupFilter);
+        const matchCity = (cityFilter === 'All' || d.city === cityFilter);
+        return matchGroup && matchCity;
+      });
+
+      countText.textContent = `Showing ${filtered.length} donor${filtered.length === 1 ? '' : 's'}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyMsg.classList.remove('hidden');
+        return;
+      }
+
+      emptyMsg.classList.add('hidden');
+      grid.innerHTML = filtered.map(donor => `
+        <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-start gap-3 mb-4">
+              <div>
+                <h3 class="text-lg font-bold text-charcoal leading-tight">${escapeHtml(donor.name)}</h3>
+                <p class="text-xs text-gray-500 mt-1 flex items-center gap-1">
+                  <i class="fa-solid fa-location-dot text-crimson"></i>
+                  ${escapeHtml(donor.area ? donor.area + ', ' : '')}${escapeHtml(donor.city)}
+                </p>
+              </div>
+              <div class="w-12 h-12 rounded-xl bg-crimson text-white font-extrabold text-lg flex items-center justify-center shrink-0 shadow-sm">
+                ${escapeHtml(donor.group)}
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 mb-5">
+              <span class="inline-flex items-center gap-1.5 bg-pakgreen-light text-pakgreen text-xs font-bold px-2.5 py-1 rounded-full">
+                <span class="w-1.5 h-1.5 rounded-full bg-pakgreen"></span> Available Now
+              </span>
+              <span class="text-xs text-gray-500 font-medium">
+                Last donated: ${donor.lastDonated ? escapeHtml(donor.lastDonated) : 'First time / N/A'}
+              </span>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-gray-100 flex items-center justify-between gap-2">
+            <span class="text-sm font-bold text-charcoal">${escapeHtml(donor.phone)}</span>
+            <button onclick="copyPhone('${escapeHtml(donor.phone)}')" class="bg-crimson-light hover:bg-crimson text-crimson hover:text-white text-xs font-bold px-3.5 py-2 rounded-lg transition-colors flex items-center gap-1.5">
+              <i class="fa-regular fa-copy"></i> Copy
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function resetFilters() {
+      document.getElementById('filter-group').value = 'All';
+      document.getElementById('filter-city').value = 'All';
+      renderDonors();
+    }
+
+    // Handle Become Donor Form Submission
+    function handleDonorSubmit(event) {
+      event.preventDefault();
+
+      const name = document.getElementById('donor-name').value.trim();
+      const age = parseInt(document.getElementById('donor-age').value, 10);
+      const group = document.getElementById('donor-group').value;
+      const city = document.getElementById('donor-city').value;
+      const area = document.getElementById('donor-area').value.trim();
+      const phone = document.getElementById('donor-phone').value.trim();
+      const lastDonated = document.getElementById('donor-last-date').value;
+
+      if (age < 18 || age > 65) {
+        showToast('Age must be between 18 and 65 years.', true);
+        return;
+      }
+
+      const newDonor = {
+        name,
+        group,
+        city,
+        area,
+        phone,
+        lastDonated,
+        available: true
+      };
+
+      const donors = getDonors();
+      donors.unshift(newDonor); // Add to top of list
+      saveDonors(donors);
+
+      document.getElementById('donor-form').reset();
+      showToast('Shukriya! You are now registered as a blood donor.');
+
+      // Update Home stat badge dynamically
+      document.getElementById('stat-donors-count').textContent = (1200 + donors.length - DEFAULT_DONORS.length).toLocaleString() + '+';
+
+      // Navigate to Find Donor after brief delay so user sees their card
+      setTimeout(() => {
+        document.getElementById('filter-group').value = 'All';
+        document.getElementById('filter-city').value = 'All';
+        navigateTo('find');
+      }, 900);
+    }
+
+    // Handle Contact Form Submission
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      document.getElementById('contact-form').reset();
+      showToast('Message sent! Our team will contact you soon.');
+    }
+
+    // FAQ Accordion toggle
+    function toggleFaq(id) {
+      const ans = document.getElementById('faq-ans-' + id);
+      const icon = document.getElementById('faq-icon-' + id);
+      ans.classList.toggle('hidden');
+      icon.classList.toggle('rotate-180');
+    }
+
+    // Copy phone number using execCommand for iframe compatibility
+    function copyPhone(number) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = number;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied number: ' + number);
+      } catch (err) {
+        showToast('Phone: ' + number);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // Custom toast message box
+    let toastTimer;
+    function showToast(message, isError = false) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      const iconEl = document.getElementById('toast-icon');
+
+      msgEl.textContent = message;
+      iconEl.className = isError
+        ? 'fa-solid fa-circle-exclamation text-red-400 text-lg'
+        : 'fa-solid fa-circle-check text-green-400 text-lg';
+
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3200);
+    }
+
+    // Simple HTML escaper for user inputs
+    function escapeHtml(text) {
+      if (!text) return '';
+      return text.replace(/[&<>"']/g, function(m) {
+        return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m];
+      });
+    }
+
+    // Initialize app on load
+    window.addEventListener('DOMContentLoaded', () => {
+      navigateTo('home');
+      renderDonors();
+    });
+  </script>
+</body>
+</html>
